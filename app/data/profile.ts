@@ -9,8 +9,6 @@ export const profileLinks = {
   email: "karthikreddy251204@gmail.com",
 };
 
-export const leetcodeAchievement = { headline: "200+", verifiedCount: 201 };
-
 export const skills = [
   { title: "Programming", items: ["Python", "Java", "SQL", "TypeScript"] },
   {

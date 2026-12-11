@@ -14,7 +14,6 @@ export type Project = {
   subtitle?: string;
   description: string;
   repository: string;
-  repositoryUnavailable?: boolean;
   demo?: string;
   release?: EvidenceLink;
   categories: Category[];
@@ -26,6 +25,7 @@ export type Project = {
 };
 
 const github = "https://github.com/karthikreddy06";
+const agentguard = github + "/agentguard-ai";
 const sentinel = github + "/SentinelX";
 const olist = github + "/Business-Process-Optimization-Decision-Intelligence-System";
 const knowledgeForge = github + "/KnowledgeForge-AI";
@@ -36,8 +36,8 @@ export const projects: Project[] = [
     name: "AgentGuard AI",
     subtitle: "Evaluation-Driven Adaptive Routing and Reliability Platform for AI Agents",
     description: "A reliability gateway that validates agent responses, measures how routing policies recover from failures, and makes provider behavior visible in an LLMOps dashboard.",
-    repository: github + "/agentguard-ai",
-    repositoryUnavailable: true,
+    repository: agentguard,
+    release: { label: "v1.0.0 release", url: agentguard + "/releases/tag/v1.0.0" },
     categories: ["AI Engineering", "Backend"],
     stack: ["Python", "FastAPI", "Pydantic", "SQLite", "Ollama", "Groq", "React", "TypeScript", "Docker", "Pytest", "Playwright"],
     metrics: [

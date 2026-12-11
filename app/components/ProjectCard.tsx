@@ -34,11 +34,9 @@ export default function ProjectCard({ project }: { project: Project }) {
           <Link href={href} className="button button-primary" aria-label={project.name + " case study"} prefetch={false}>
             Case study <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
-          {!project.repositoryUnavailable && (
-            <a href={project.repository} className="button" aria-label={project.name + " GitHub repository"}>
-              <Github size={16} aria-hidden="true" /> GitHub
-            </a>
-          )}
+          <a href={project.repository} className="button" aria-label={project.name + " GitHub repository"}>
+            <Github size={16} aria-hidden="true" /> GitHub
+          </a>
         </div>
       </div>
     </article>

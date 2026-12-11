@@ -57,13 +57,10 @@ export default async function CaseStudyPage({ params }: Props) {
           {project.subtitle && <p className="case-study-subtitle">{project.subtitle}</p>}
           <p className="case-study-lead">{project.description}</p>
           <div className="case-study-actions">
-            {!project.repositoryUnavailable && (
-              <a href={project.repository} className="button button-primary"><Github size={17} aria-hidden="true" /> GitHub repository</a>
-            )}
+            <a href={project.repository} className="button button-primary"><Github size={17} aria-hidden="true" /> GitHub repository</a>
             {project.demo && <a href={project.demo} className="button">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
             {project.release && <a href={project.release.url} className="button">{project.release.label} <ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>
-          {project.repositoryUnavailable && <p className="project-access">GitHub public access is unavailable. The evidence below is from the v1.0.0 Git tag.</p>}
           <dl className="case-study-metrics project-metrics">
             {project.metrics.map(({ value, label }) => (
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>

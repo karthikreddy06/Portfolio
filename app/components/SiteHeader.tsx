@@ -1,8 +1,9 @@
 "use client";
 
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const navigation = [
   ["Home", "#top"],
@@ -11,25 +12,13 @@ const navigation = [
   ["Experience", "#experience"],
   ["Projects", "#projects"],
   ["Certifications", "#certifications"],
-  ["Resume", "#resume"],
+  ["Resume", "/resume"],
   ["Contact", "#contact"],
 ];
 
 export default function SiteHeader({ home = false }: { home?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-
-  function toggleTheme() {
-    const root = document.documentElement;
-    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = nextTheme;
-
-    try {
-      localStorage.setItem("theme", nextTheme);
-    } catch {
-      // The theme stays active for this page when storage is unavailable.
-    }
-  }
 
   return (
     <header
@@ -45,10 +34,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
         KR<span> / portfolio</span>
       </Link>
       <div className="nav-controls">
-        <button className="theme-toggle" onClick={toggleTheme} type="button" aria-label="Toggle color theme">
-          <Moon className="theme-moon" size={17} aria-hidden="true" />
-          <Sun className="theme-sun" size={17} aria-hidden="true" />
-        </button>
+        <ThemeToggle />
         <button
           ref={toggle}
           className="menubutton"
@@ -62,8 +48,8 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
         </button>
       </div>
       <nav id="site-navigation" className={menuOpen ? "navlist active" : "navlist"} aria-label="Main navigation">
-        {navigation.map(([label, hash]) => (
-          <Link key={hash} href={home ? hash : "/" + hash} onClick={() => setMenuOpen(false)}>
+        {navigation.map(([label, href]) => (
+          <Link key={href} href={!home && href.startsWith("#") ? "/" + href : href} prefetch={href === "/resume" ? false : undefined} onClick={() => setMenuOpen(false)}>
             {label}
           </Link>
         ))}

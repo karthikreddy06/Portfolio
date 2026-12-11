@@ -12,8 +12,10 @@
   "dependencies": {
     "lucide-react": "^0.468.0",
     "next": "^15.1.0",
+    "pdfjs-dist": "6.5.438",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-pdf": "11.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",

@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Code2, Download, Github, Linkedin, Award } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Code2, FileText, Github, Linkedin, Award } from "lucide-react";
 import ProjectCard from "./components/ProjectCard";
 import ProjectFilters from "./components/ProjectFilters";
-import ResumeDownload from "./components/ResumeDownload";
 import SiteHeader from "./components/SiteHeader";
-import { certifications, leetcodeAchievement, name, profileLinks, resume, siteUrl, skills } from "./data/profile";
+import { certifications, name, profileLinks, siteUrl, skills } from "./data/profile";
 import { additionalProjects, projects } from "./data/projects";
 
 function ProfileLinks() {
@@ -31,13 +30,13 @@ export default function Home() {
             <p className="hero-summary">Building intelligent AI applications, reliable backend systems, and data-driven software solutions.</p>
             <div className="hero-actions">
               <a href="#projects" className="button button-primary">View Projects <ArrowDownRight size={17} aria-hidden="true" /></a>
-              <a href={resume.href} download={resume.filename} className="button">Download Resume <Download size={16} aria-hidden="true" /></a>
+              <Link href="/resume" prefetch={false} className="button">View Resume <FileText size={16} aria-hidden="true" /></Link>
             </div>
             <ProfileLinks />
             <dl className="hero-meta">
               <div><dt>CGPA</dt><dd>8.27</dd></div>
               <div><dt>B.Tech graduate</dt><dd>2026</dd></div>
-              <div><dt>LeetCode problems solved</dt><dd>{leetcodeAchievement.headline}</dd></div>
+              <div><dt>LeetCode problems solved</dt><dd>200+</dd></div>
             </dl>
           </div>
           <div className="hero-portrait">
@@ -129,12 +128,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="achievement"><a href={profileLinks.leetcode}>{leetcodeAchievement.verifiedCount} LeetCode problems solved</a></p>
-        </section>
-
-        <section id="resume" className="wrap section-band">
-          <h2>Resume</h2>
-          <ResumeDownload />
         </section>
 
         <section id="contact" className="contact">
