@@ -1,40 +1,21 @@
-"use client";
+import type { Metadata } from "next";
+import SiteHeader from "../components/SiteHeader";
+import ResumeDownload from "../components/ResumeDownload";
 
-import Link from "next/link";
-import { ArrowLeft, Download } from "lucide-react";
+export const metadata: Metadata = {
+  title: "Resume",
+  description: "Download Mukkamalla Karthik Reddy’s Software Development Engineer resume.",
+  alternates: { canonical: "/resume" },
+};
 
-export default function ResumePreview() {
-  const resumeUrl = "/Karthik_Reddy_GraduateEngineer.pdf";
-
+export default function ResumePage() {
   return (
-    <div className="resume-preview-page">
-      <header className="resume-header">
-        <Link href="/" className="resume-header-brand">
-          KR<span> / portfolio</span>
-        </Link>
-        
-        <div className="resume-header-actions">
-          <Link href="/" className="resume-btn resume-btn-back">
-            <ArrowLeft size={14} /> Back to Portfolio
-          </Link>
-          
-          <a
-            href={resumeUrl}
-            download="Karthik_Reddy_Resume.pdf"
-            className="resume-btn resume-btn-download"
-          >
-            <Download size={14} /> Save / Download Résumé
-          </a>
-        </div>
-      </header>
-
-      <main className="resume-viewer-container">
-        <iframe
-          src={resumeUrl}
-          title="Karthik Reddy Resume"
-          className="resume-iframe"
-        />
+    <>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1} className="wrap standalone">
+        <h1>Resume</h1>
+        <ResumeDownload />
       </main>
-    </div>
+    </>
   );
 }
